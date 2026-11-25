@@ -792,11 +792,6 @@ REAL,intent(in) :: field(:,:) !< data array to be encoded
 
 #ifdef HAVE_LIBGRIBAPI
 IF (this%driver == grid_id_grib_api) THEN
-
-!  call display(this,"parameter")
-!  print *,minval(field,c_e(field)),maxval(field,c_e(field))
-!  print *,"-----------------------"
-
   IF (c_e(this%gaid)) CALL grid_id_encode_data_gribapi(this%gaid, field)
 ENDIF
 #endif
@@ -879,7 +874,7 @@ call l4f_log(L4F_INFO,'grib_api number of points: '//to_char(numberOfPoints))
 
 CALL grib_set(gaid,'missingValue',rmiss)
 
-IF (iScansNegatively == 0 .AND. jScansPositively == 0 .AND. jPointsAreConsecutive == 0) THEN
+IF (iScansNegatively == 0 .AND. jScansPositively == 1 .AND. jPointsAreConsecutive == 0) THEN
 
   fieldp(1:SIZE(field)) => field
   CALL grib_get(gaid,'values',fieldp)
