@@ -8,7 +8,7 @@
 
 Summary: Fortran utility libraries
 Name: libsim
-Version: 8.0.2
+Version: 8.0.3
 Release: %{releaseno}
 License: GPL2+
 Group: Applications/Meteo
@@ -156,6 +156,9 @@ mv $RPM_BUILD_ROOT%{_includedir}/*.mod $RPM_BUILD_ROOT%{_fmoddir}
 rm -rf %{buildroot}
 
 %changelog
+* Thu Nov 26 2026 Davide Cesari  <dcesari@arpae.it> - 8.0.3-1
+- Fix bug in reading grids with scanning mode 000
+
 * Wed Nov 11 2026 Davide Cesari  <dcesari@arpae.it> - 8.0.2-1
 - Fix bug in wind direction interpolation
 
